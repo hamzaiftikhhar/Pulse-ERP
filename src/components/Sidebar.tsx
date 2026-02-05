@@ -3,90 +3,56 @@
 import Link from "next/link";
 import {
     LayoutDashboard,
-    CheckSquare,
-    Users,
+    FileText,
+    Bell,
+    Wallet,
     Settings,
-    CreditCard,
-    LogOut,
-    ChevronLeft,
-    ChevronRight,
-    PlusCircle,
-    Search
+    User
 } from "lucide-react";
-import { useState } from "react";
-import { cn } from "@/lib/utils";
 
 const menuItems = [
-    { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
-    { icon: CheckSquare, label: "My Tasks", href: "/tasks" },
-    { icon: Users, label: "Team", href: "/team" },
-    { icon: CreditCard, label: "Billing", href: "/billing" },
-    { icon: Settings, label: "Settings", href: "/settings" },
+    { icon: LayoutDashboard, href: "/dashboard" },
+    { icon: Wallet, href: "/billing" },
+    { icon: FileText, href: "/invoices" },
+    { icon: Bell, href: "/notifications" },
+    { icon: User, href: "/profile" },
+    { icon: Settings, href: "/settings" },
 ];
 
 export default function Sidebar() {
-    const [isCollapsed, setIsCollapsed] = useState(false);
-
     return (
-        <div
-            className={cn(
-                "h-screen border-r bg-slate-50 transition-all duration-300 flex flex-col",
-                isCollapsed ? "w-16" : "w-64"
-            )}
-        >
-            <div className="p-4 flex items-center justify-between">
-                {!isCollapsed && (
-                    <span className="font-bold text-xl text-indigo-600">ERP Engine</span>
-                )}
-                <button
-                    onClick={() => setIsCollapsed(!isCollapsed)}
-                    className="p-1 hover:bg-slate-200 rounded-md transition-colors"
-                >
-                    {isCollapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
-                </button>
-            </div>
+        <div className="w-20 h-screen bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 flex flex-col items-center py-8 relative overflow-hidden">
+            {/* Decorative gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
 
-            <div className="px-3 mb-4">
-                <div className={cn(
-                    "flex items-center bg-white border rounded-lg px-3 py-1.5 text-slate-400 focus-within:ring-2 ring-indigo-500",
-                    isCollapsed ? "justify-center px-0" : ""
-                )}>
-                    <Search size={18} />
-                    {!isCollapsed && (
-                        <input
-                            type="text"
-                            placeholder="Search..."
-                            className="ml-2 bg-transparent outline-none text-sm w-full"
-                        />
-                    )}
+            {/* Logo */}
+            <div className="mb-12 relative z-10">
+                <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/30 shadow-lg">
+                    <div className="w-6 h-6 bg-gradient-to-br from-white to-purple-100 rounded-lg" />
                 </div>
             </div>
 
-            <nav className="flex-1 px-2 space-y-1">
-                {menuItems.map((item) => (
+            {/* Navigation Icons */}
+            <nav className="flex-1 flex flex-col space-y-6 relative z-10">
+                {menuItems.map((item, index) => (
                     <Link
-                        key={item.label}
+                        key={index}
                         href={item.href}
-                        className={cn(
-                            "flex items-center p-2 rounded-lg hover:bg-slate-200 text-slate-600 transition-colors group",
-                            isCollapsed ? "justify-center" : "space-x-3"
-                        )}
+                        className="group relative"
                     >
-                        <item.icon size={20} className="group-hover:text-indigo-600" />
-                        {!isCollapsed && <span className="text-sm font-medium">{item.label}</span>}
+                        <div className="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center transition-all duration-300 hover:bg-white/25 hover:scale-110 hover:shadow-xl">
+                            <item.icon size={20} className="text-white" />
+                        </div>
+                        {/* Active indicator */}
+                        {index === 0 && (
+                            <div className="absolute -right-6 top-1/2 -translate-y-1/2 w-1 h-8 bg-white rounded-full shadow-lg" />
+                        )}
                     </Link>
                 ))}
             </nav>
 
-            <div className="p-4 border-t px-2">
-                <button className={cn(
-                    "flex items-center w-full p-2 rounded-lg hover:bg-red-50 text-slate-600 hover:text-red-600 transition-colors",
-                    isCollapsed ? "justify-center" : "space-x-3"
-                )}>
-                    <LogOut size={20} />
-                    {!isCollapsed && <span className="text-sm font-medium">Logout</span>}
-                </button>
-            </div>
+            {/* Bottom decorative element */}
+            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
         </div>
     );
 }
